@@ -15,10 +15,7 @@ function App() {
         />
         <div className="overflow-hidden flex-1 flex flex-col">
           <Header onToggle={() => setSideBarCollapsed(!sideBarCollapsed)} />
-          <main className="flex-1 p-6 overflow-auto">
-            {/* Dashboard content removed as requested */}
-            {/* Add more pages here */}
-          </main>
+          <main className="flex-1 p-6 overflow-auto"></main>
         </div>
       </div>
     </div>

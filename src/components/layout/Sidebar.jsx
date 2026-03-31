@@ -123,7 +123,6 @@ function Sidebar({ collapsed, currentPage, onPageChange }) {
             <Zap className="w-6 h-6 text-white" />
           </div>
 
-          {/* {Conditional Rendering} */}
           {!collapsed && (
             <div>
               <h1 className="text-xl font-bold text-slate-800 dark:text-white">
@@ -137,7 +136,6 @@ function Sidebar({ collapsed, currentPage, onPageChange }) {
         </div>
       </div>
 
-      {/* {Navigation} */}
       <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
         {menuItems.map((item) => {
           return (
@@ -173,18 +171,22 @@ function Sidebar({ collapsed, currentPage, onPageChange }) {
                     </>
                   )}
                 </div>
-                {/* Only show chevron when not collapsed and has submenu */}
+
                 {!collapsed && item.submenu && (
                   <ChevronDown
                     className={`w-4 h-4 transition-transform dark:text-white`}
                   />
                 )}
               </button>
-              {/* Only show submenus when not collapsed */}
               {!collapsed && item.submenu && expandedItems.has(item.id) && (
                 <div className="ml-8 mt-2 space-y-1 dark:text-white">
                   {item.submenu.map((subitem) => (
-                    <button key={subitem.id}>{subitem.label}</button>
+                    <button
+                      className="w-full text-left p-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-800  dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50 rounded-lg transition-all"
+                      key={subitem.id}
+                    >
+                      {subitem.label}
+                    </button>
                   ))}
                 </div>
               )}
